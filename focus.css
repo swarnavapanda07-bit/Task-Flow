@@ -1,0 +1,464 @@
+/* Reset & Base Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top right, #0f1d42, #070d1f 65%);
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+.sidebar {
+    width: 250px;
+    background: rgba(13, 24, 54, 0.85);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.logo h2 {
+    color: #38bdf8;
+    font-size: 24px;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.nav-item:hover {
+    background: rgba(56, 189, 248, 0.12);
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.nav-item.active {
+    background: rgba(56, 189, 248, 0.18);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+}
+
+/* Main Workspace */
+.main-content {
+    flex: 1;
+    padding: 32px 40px;
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Header & Break Bank Pill */
+.focus-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.focus-header h1 {
+    font-size: 28px;
+    color: #ffffff;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.bank-badge {
+    background: rgba(15, 29, 66, 0.8);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    color: #e2e8f0;
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.18);
+}
+
+.bank-badge strong {
+    color: #38bdf8;
+    font-size: 16px;
+}
+
+/* Task Selector Card */
+.task-selector-card {
+    background: rgba(15, 29, 66, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-selector-card label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.selector-row {
+    display: flex;
+    gap: 12px;
+}
+
+#focusTaskSelect {
+    flex: 1;
+    background: rgba(7, 13, 31, 0.9);
+    color: #ffffff;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+#focusTaskSelect:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+/* Main Timer Card */
+.timer-card {
+    background: rgba(15, 29, 66, 0.75);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 18px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* Mode Switcher Tabs */
+.mode-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mode-btn {
+    background: rgba(7, 13, 31, 0.7);
+    color: #94a3b8;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.mode-btn:hover:not(:disabled) {
+    color: #ffffff;
+    border-color: rgba(56, 189, 248, 0.5);
+}
+
+.mode-btn.active {
+    background: rgba(56, 189, 248, 0.2);
+    color: #38bdf8;
+    border-color: #38bdf8;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+}
+
+.mode-btn.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+/* Circular SVG Progress Ring */
+.timer-circle-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-ring {
+    transform: rotate(-90deg); /* Starts countdown depletion from 12 o'clock */
+}
+
+.progress-ring-bg {
+    fill: none;
+    stroke: rgba(56, 189, 248, 0.12);
+    stroke-width: 10;
+}
+
+.progress-ring-fill {
+    fill: none;
+    stroke: #38bdf8;
+    stroke-width: 10;
+    stroke-linecap: round;
+    /* Circumference = 2 * PI * 115 ≈ 722.57 */
+    stroke-dasharray: 722.57;
+    stroke-dashoffset: 0;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.7));
+    transition: stroke-dashoffset 0.5s linear, stroke 0.3s ease;
+}
+
+/* Green neon ring when on a Break */
+.progress-ring-fill.break-mode {
+    stroke: #22c55e;
+    filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.7));
+}
+
+.timer-center {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+}
+
+.timer-status {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+.timer-digits {
+    font-size: 54px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cycle-text {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* Action Buttons */
+.timer-controls,
+.break-btn-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #070d1f;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.65);
+}
+
+.btn-warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-warning:hover {
+    background: rgba(245, 158, 11, 0.3);
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: rgba(34, 197, 94, 0.18);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-secondary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(34, 197, 94, 0.3);
+}
+
+/* Break Bank Choice Banner */
+.break-actions {
+    width: 100%;
+    background: rgba(7, 13, 31, 0.75);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.break-prompt {
+    font-size: 14px;
+    color: #86efac;
+    font-weight: 500;
+}
+
+.btn-neon {
+    background: rgba(34, 197, 94, 0.2);
+    color: #4ade80;
+    border: 1px solid #22c55e;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.25);
+}
+
+.btn-neon:hover {
+    background: rgba(34, 197, 94, 0.35);
+    transform: translateY(-1px);
+}
+
+/* Bottom Session Stats Grid */
+.session-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: rgba(15, 29, 66, 0.75);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 14px;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #38bdf8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        padding: 16px 20px;
+        gap: 14px;
+    }
+
+    .nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .nav-item {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .main-content {
+        padding: 24px 16px;
+    }
+
+    .selector-row {
+        flex-direction: column;
+    }
+
+    .session-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

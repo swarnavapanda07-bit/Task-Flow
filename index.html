@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Left Sidebar (Matches dashboard.html) -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>⚡ TaskFlow</h2>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="nav-item">Dashboard</a>
+            <a href="index.html" class="nav-item active">My Tasks</a>
+            <a href="focus.html" class="nav-item">Focus Mode</a>
+            <a href="analytics.html" class="nav-item">Analytics</a>
+            <a href="achievements.html" class="nav-item">Achievements</a>
+            <a href="#" class="nav-item">Settings</a>
+        </nav>
+    </aside>
+
+    <!-- Your Existing To-Do List Area -->
+    <main class="todo-main">
+        <h1>TO DO LIST</h1>
+
+        <div class="task-input">
+            <input type="text" id="taskInput" placeholder="Enter your task">
+            <button id="addTaskButton">Add Task</button>
+
+            <select id="prioritySelect">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+            <input type="date" id="dueDateInput">
+        </div>
+
+        <div class="tasks-wrapper">
+            <input type="text" id="searchInput" placeholder="Search tasks... 🔍">
+            <div class="filter-buttons" id="filterButtons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+            <ul id="taskList"></ul>
+        </div>
+    </main>
+    <script src="gamification.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

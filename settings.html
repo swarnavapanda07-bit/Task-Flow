@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>⚡ TaskFlow</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="index.html" class="nav-item">My Tasks</a>
+                <a href="focus.html" class="nav-item">Focus Mode</a>
+                <a href="analytics.html" class="nav-item">Analytics</a>
+                <a href="achievements.html" class="nav-item">Achievements</a>
+                <a href="settings.html" class="nav-item active">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <h1>Settings</h1>
+                    <p class="subtitle">Customize your workspace, focus timer, and backup data</p>
+                </div>
+                <button id="saveSettingsBtn" class="btn-primary">💾 Save Changes</button>
+            </header>
+
+            <div id="settingsToast" class="status-banner hidden">Settings saved successfully!</div>
+
+            <!-- Section 1: Profile & Task Preferences -->
+            <section class="panel-card">
+                <h3>👤 Profile & Task Preferences</h3>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label for="userNameInput">Display Name (Dashboard Greeting)</label>
+                        <input type="text" id="userNameInput" placeholder="e.g. Swarnava">
+                    </div>
+                    <div class="form-group">
+                        <label for="defaultPrioritySelect">Default Priority for New Tasks</label>
+                        <select id="defaultPrioritySelect">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Focus Mode & Break Bank Timer -->
+            <section class="panel-card">
+                <h3>⏱️ Focus Mode & Audio</h3>
+                <div class="settings-grid three-col">
+                    <div class="form-group">
+                        <label for="focusMinutesInput">Focus Duration (minutes)</label>
+                        <input type="number" id="focusMinutesInput" min="1" max="120" value="25">
+                    </div>
+                    <div class="form-group">
+                        <label for="shortBreakMinutesInput">Quick Break (minutes)</label>
+                        <input type="number" id="shortBreakMinutesInput" min="1" max="30" value="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="longBreakMinutesInput">Long Break (minutes)</label>
+                        <input type="number" id="longBreakMinutesInput" min="5" max="60" value="15">
+                    </div>
+                </div>
+
+                <div class="toggle-row">
+                    <div>
+                        <strong>Completion Chime</strong>
+                        <p class="field-hint">Play a soft sound when a focus session or break finishes</p>
+                    </div>
+                    <div class="toggle-actions">
+                        <button type="button" id="testSoundBtn" class="btn-ghost">🔊 Test Sound</button>
+                        <label class="switch">
+                            <input type="checkbox" id="soundEnabledToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Data Management & Backup -->
+            <section class="panel-card">
+                <h3>🗄️ Data Management & Backups</h3>
+                <div class="storage-summary" id="storageSummary">
+                    Calculating local storage usage...
+                </div>
+
+                <div class="data-actions-grid">
+                    <div class="action-box">
+                        <div>
+                            <strong>Export Backup (.JSON)</strong>
+                            <p class="field-hint">Download all tasks, focus history, XP, and settings</p>
+                        </div>
+                        <button type="button" id="exportDataBtn" class="btn-neon">⬇ Export</button>
+                    </div>
+
+                    <div class="action-box">
+                        <div>
+                            <strong>Import Backup (.JSON)</strong>
+                            <p class="field-hint">Restore your data from a previously exported file</p>
+                        </div>
+                        <label for="importFileInput" class="btn-neon file-label">⬆ Import</label>
+                        <input type="file" id="importFileInput" accept=".json" class="hidden">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Danger Zone -->
+            <section class="panel-card danger-card">
+                <h3>⚠️ Reset & Cleanup</h3>
+                <div class="data-actions-grid">
+                    <div class="action-box">
+                        <div>
+                            <strong>Clear Completed Tasks</strong>
+                            <p class="field-hint">Remove finished tasks from My Tasks (keeps your XP & badges)</p>
+                        </div>
+                        <button type="button" id="clearCompletedBtn" class="btn-warning">Clear Done Tasks</button>
+                    </div>
+
+                    <div class="action-box">
+                        <div>
+                            <strong>Factory Reset TaskFlow</strong>
+                            <p class="field-hint">Erase all tasks, Break Bank, XP, streaks, and settings</p>
+                        </div>
+                        <button type="button" id="resetAllBtn" class="btn-danger">Reset Everything</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="gamification.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Focus Mode</title>
+    <link rel="stylesheet" href="focus.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>⚡ TaskFlow</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="index.html" class="nav-item">My Tasks</a>
+                <a href="focus.html" class="nav-item active">Focus Mode</a>
+                <a href="analytics.html" class="nav-item">Analytics</a>
+                <a href="achievements.html" class="nav-item">Achievements</a>
+                <a href="settings.html" class="nav-item">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Focus Workspace -->
+        <main class="main-content">
+            <header class="focus-header">
+                <div>
+                    <h1>Focus Mode</h1>
+                    <p class="subtitle">Deep work sessions with smart break banking</p>
+                </div>
+                <div class="bank-badge" id="breakBankBadge">
+                    🔋 Break Bank: <strong id="bankedTimeDisplay">0m</strong>
+                </div>
+            </header>
+
+            <!-- Active Task Selector -->
+            <section class="task-selector-card">
+                <label for="focusTaskSelect">Working on:</label>
+                <div class="selector-row">
+                    <select id="focusTaskSelect">
+                        <option value="">-- Select a pending task --</option>
+                    </select>
+                    <button id="completeTaskBtn" class="btn-secondary" disabled>✓ Mark Done</button>
+                </div>
+            </section>
+
+            <!-- Timer Card -->
+            <section class="timer-card">
+                <!-- Mode Switcher -->
+                <div class="mode-tabs">
+                    <button class="mode-btn active" id="focusModeBtn" data-mode="focus">
+                        Focus (25m)
+                    </button>
+                    <button class="mode-btn locked" id="shortBreakBtn" data-mode="short" disabled>
+                        🔒 Quick Break (5m)
+                    </button>
+                    <button class="mode-btn locked" id="longBreakBtn" data-mode="long" disabled>
+                        🔒 Long Break (0/4)
+                    </button>
+                </div>
+
+                <!-- Circular SVG Progress Timer -->
+                <div class="timer-circle-wrapper">
+                    <svg class="progress-ring" width="260" height="260">
+                        <circle class="progress-ring-bg" cx="130" cy="130" r="115"></circle>
+                        <circle class="progress-ring-fill" id="progressRing" cx="130" cy="130" r="115"></circle>
+                    </svg>
+                    <div class="timer-center">
+                        <span id="timerStatus" class="timer-status">Ready to Focus</span>
+                        <h2 id="timerDisplay" class="timer-digits">25:00</h2>
+                        <span id="cycleProgressText" class="cycle-text">Cycle: 0 / 4 sessions</span>
+                    </div>
+                </div>
+
+                <!-- Primary Timer Controls -->
+                <div class="timer-controls">
+                    <button id="startBtn" class="btn-primary">Start</button>
+                    <button id="pauseBtn" class="btn-warning hidden">Pause</button>
+                    <button id="resumeBtn" class="btn-primary hidden">Resume</button>
+                    <button id="resetBtn" class="btn-ghost">Reset</button>
+                </div>
+
+                <!-- Smart Break Bank Choices (Shown when break time is earned or active) -->
+                <div id="breakActionsPanel" class="break-actions hidden">
+                    <p id="breakPromptText" class="break-prompt">You earned break time! Choose how to use it:</p>
+                    <div class="break-btn-group">
+                        <button id="takeShortBreakBtn" class="btn-neon">Take 5m Break</button>
+                        <button id="takeFullBreakBtn" class="btn-neon hidden">Take Full Break (0m)</button>
+                        <button id="skipOrEndBreakBtn" class="btn-ghost">Skip & Bank Break</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Session Tracking Stats -->
+            <section class="session-stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Completed Sessions</span>
+                    <h3 class="stat-value" id="totalSessions">0</h3>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Sessions Today</span>
+                    <h3 class="stat-value" id="todaySessions">0</h3>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Total Focus Time</span>
+                    <h3 class="stat-value" id="totalFocusTime">0m</h3>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="gamification.js"></script>
+    <script src="focus.js"></script>
+</body>
+</html>

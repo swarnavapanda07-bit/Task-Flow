@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Achievements</title>
+    <link rel="stylesheet" href="achievements.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>⚡ TaskFlow</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item">Dashboard</a>
+                <a href="index.html" class="nav-item">My Tasks</a>
+                <a href="focus.html" class="nav-item">Focus Mode</a>
+                <a href="analytics.html" class="nav-item">Analytics</a>
+                <a href="achievements.html" class="nav-item active">Achievements</a>
+                <a href="settings.html" class="nav-item">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="page-header">
+                <div>
+                    <h1>Achievements & Rewards</h1>
+                    <p class="subtitle">Level up through consistent focus and daily execution</p>
+                </div>
+                <div class="xp-pill">
+                    ✨ Total XP: <strong id="headerTotalXP">0 XP</strong>
+                </div>
+            </header>
+
+            <!-- Level & XP Banner + Streak Card -->
+            <section class="top-gamification-grid">
+                <!-- XP & Level Card -->
+                <div class="panel-card level-card">
+                    <div class="level-top-row">
+                        <div class="level-badge">
+                            <span>LEVEL</span>
+                            <strong id="currentLevelNum">1</strong>
+                        </div>
+                        <div class="level-details">
+                            <h2 id="levelTitle">Productivity Novice</h2>
+                            <p id="xpProgressText">0 / 100 XP to Level 2</p>
+                        </div>
+                        <span class="xp-remaining-tag" id="xpRemainingTag">100 XP left</span>
+                    </div>
+                    <div class="xp-track">
+                        <div class="xp-fill" id="xpBarFill"></div>
+                    </div>
+                    <div class="xp-rules-row">
+                        <span>✓ Task: <strong>+10 XP</strong></span>
+                        <span>⏱ Focus: <strong>+20 XP</strong></span>
+                        <span>🎯 All Daily Tasks: <strong>+50 XP</strong></span>
+                        <span>🔥 7-Day Streak: <strong>+100 XP</strong></span>
+                    </div>
+                </div>
+
+                <!-- Daily Streak & Weekly Activity Card -->
+                <div class="panel-card streak-card">
+                    <div class="streak-header">
+                        <div>
+                            <span class="stat-label">Current Streak</span>
+                            <h2 class="streak-number">🔥 <span id="currentStreakVal">0</span> Days</h2>
+                        </div>
+                        <div class="longest-streak-box">
+                            <span class="stat-label">Longest</span>
+                            <strong id="longestStreakVal">0 Days</strong>
+                        </div>
+                    </div>
+                    <p class="week-label">Last 7 Days Activity</p>
+                    <div class="week-calendar" id="weekCalendar">
+                        <!-- Injected by achievements.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personal Records Section -->
+            <section class="panel-card">
+                <h3>🏅 Personal Records</h3>
+                <div class="records-grid">
+                    <div class="record-item">
+                        <span class="record-label">Tasks Completed</span>
+                        <strong class="record-value" id="recTotalTasks">0</strong>
+                    </div>
+                    <div class="record-item">
+                        <span class="record-label">Best Single Day (Tasks)</span>
+                        <strong class="record-value" id="recBestDayTasks">0</strong>
+                    </div>
+                    <div class="record-item">
+                        <span class="record-label">Focus Sessions</span>
+                        <strong class="record-value" id="recTotalSessions">0</strong>
+                    </div>
+                    <div class="record-item">
+                        <span class="record-label">Total Focus Hours</span>
+                        <strong class="record-value" id="recTotalHours">0.0h</strong>
+                    </div>
+                    <div class="record-item">
+                        <span class="record-label">Longest Session</span>
+                        <strong class="record-value" id="recLongestSession">0m</strong>
+                    </div>
+                    <div class="record-item">
+                        <span class="record-label">Highest Daily XP</span>
+                        <strong class="record-value" id="recHighestDailyXP">0 XP</strong>
+                    </div>
+                    <div class="record-item">
+                        <span class="record-label">Longest Streak</span>
+                        <strong class="record-value" id="recLongestStreak">0d</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievement Collection & Category Filters -->
+            <section class="collection-section">
+                <div class="collection-header">
+                    <div>
+                        <h3>🎖️ Badge Collection</h3>
+                        <p class="subtitle" id="unlockedSummaryText">0 of 15 achievements unlocked</p>
+                    </div>
+                    <div class="filter-tabs" id="badgeFilterTabs">
+                        <button class="filter-tab active" data-filter="all">All (15)</button>
+                        <button class="filter-tab" data-filter="unlocked">Unlocked</button>
+                        <button class="filter-tab" data-filter="in-progress">In Progress</button>
+                        <button class="filter-tab" data-filter="locked">Locked</button>
+                    </div>
+                </div>
+
+                <div class="badges-grid" id="badgesGrid">
+                    <!-- Achievement cards injected by achievements.js -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="gamification.js"></script>
+    <script src="achievements.js"></script>
+</body>
+</html>

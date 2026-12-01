@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2>⚡ TaskFlow</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item active">Dashboard</a>
+                <a href="index.html" class="nav-item">My Tasks</a>
+                <a href="focus.html" class="nav-item">Focus Mode</a>
+                <a href="analytics.html" class="nav-item">Analytics</a>
+                <a href="achievements.html" class="nav-item">Achievements</a>
+                <a href="settings.html" class="nav-item">Settings</a>
+            </nav>
+        </aside>
+        
+            <header class="dashboard-header">
+                <h1>Welcome back!</h1>
+                <p id="currentDate">Loading date...</p>
+            </header>
+        <class="main-content">
+            
+
+            <!-- 4 Stat Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Total Tasks</span>
+                    <h2 class="stat-value" id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Completed</span>
+                    <h2 class="stat-value completed-text" id="completedTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Pending</span>
+                    <h2 class="stat-value pending-text" id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">Overdue</span>
+                    <h2 class="stat-value overdue-text" id="overdueTasks">0</h2>
+                </div>
+            </section>
+            <!-- Progress Bar & Upcoming Deadlines -->
+            <section class="dashboard-bottom">
+                <!-- Overall Progress Card -->
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3>Overall Completion</h3>
+                        <span id="progressPercent" class="neon-text">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressSummary" class="panel-subtext">0 of 0 tasks completed</p>
+                </div>
+
+                <!-- Upcoming Deadlines Card -->
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <h3>Upcoming Deadlines</h3>
+                    </div>
+                    <ul id="upcomingList" class="upcoming-list">
+                        <!-- JavaScript will insert upcoming tasks here -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="gamification.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
