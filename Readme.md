@@ -36,7 +36,6 @@ TaskFlow/
 └── README.md
 ```
 
-*Note: Update this structure if your actual project uses different folders or filenames.*
 
 ## 🚀 How to Run the Project
 
